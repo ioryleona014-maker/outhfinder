@@ -1,0 +1,2 @@
+[22-May-2025 01:37:17 UTC] PHP Notice:  Undefined index: date in /home/baldiosc/public_html/cigi-bin/auth/panel/status/delete-specific-log.php on line 6
+[22-May-2025 01:37:17 UTC] PHP Notice:  Undefined index: ip in /home/baldiosc/public_html/cigi-bin/auth/panel/status/delete-specific-log.php on line 7

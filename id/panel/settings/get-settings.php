@@ -1,0 +1,1 @@
+<?php header('Content-Type: application/json');$settingsFile=__DIR__.'/settings.json';$settings=['proxy_check'=>true,'country_check'=>true];if(file_exists($settingsFile)){$fileSettings=json_decode(file_get_contents($settingsFile),true);if($fileSettings!==null){$settings=$fileSettings;}}echo json_encode($settings);?>
