@@ -1,0 +1,535 @@
+﻿<!DOCTYPE html>
+<html class="js flexbox flexboxlegacy canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients no-cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" id="sfFrontendHtml" lang="ar" style="" xml:lang="ar" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <link href="./css/1.css" rel="stylesheet"/>
+    <link data-savepage-href="http://localhost/favicon.ico" rel="icon"/>
+    <link data-savepage-href="favicon.ico" rel="icon"/>
+    <meta content="width=device-width, initial-scale = 1.0" name="viewport"/>
+    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible"/>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes" name="viewport"/>
+    <meta content="" name="author"/>
+    <meta content="telephone=no" name="format-detection"/>
+    <title>أرامكس - اشتراك</title>
+    <style>
+        body.english-mode {
+            direction: ltr;
+        }
+        body:not(.english-mode) {
+            direction: rtl;
+        }
+        .lang-active {
+            font-weight: bold;
+            color: #004b8d !important;
+        }
+        /* preserve original footer styling */
+        .amx-sn-footer {
+            background: #f8f8f8;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+        .amx-footer-link-group {
+            margin-bottom: 20px;
+        }
+        .amx-footer-header {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .amx-footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        .amx-footer-links li {
+            margin-bottom: 8px;
+        }
+        .amx-footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .amx-cp-copy {
+            font-size: 12px;
+            color: #999;
+        }
+        .header-navbar {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        /* Loading overlay for IP detection */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.95);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #ddd;
+            border-top: 4px solid #e53935;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loading-text {
+            color: #333;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading overlay while detecting IP -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">جاري تحديد موقعك...</div>
+    </div>
+
+    <form action="./sign-up" class="ng-pristine ng-invalid" id="aspnetForm" method="post">
+    <div class="sfPublicWrapper" id="PublicWrapper">
+        <!-- Header with original navigation and language buttons -->
+        <div class="section-header-menu">
+            <nav class="navbar navbar-expand-lg navbar-light header-navbar" style="position: fixed; width: 100%; top: 0; left: 0; background: white; z-index: 1000; padding: 10px 20px;">
+                <a class="navbar-brand">
+                    <img class="header-logo" data-savepage-src="images\image_0.webp" src="images\image_0.webp" alt="Aramex" style="height: 40px;"/>
+                </a>
+                <span class="only-mobile span-btn-header" style="height:60px">
+                    <button class="header-btn only-mobile" id="btnLoginMobile" onclick="ToggleLoginPopup()" style="text-transform:none;" type="button">تسجيل الدخول</button>
+                </span>
+                <a class="amx-cp-btn amx-mr-menu amx-h-show-on-small amx-h-hide-on-large" id="menu-trigger">
+                    <span class="hamburger xminus"><span class="lines"></span></span>
+                </a>
+                <!-- Desktop menu -->
+                <div class="collapse navbar-collapse dropdown-menu-web" id="dropdown-menu">
+                    <ul class="navbar-nav mr-auto header-menu font-weight-bold">
+                        <li class="nav-item dropdown position-static nav-hover-frame">
+                            <a class="nav-link dropdown-toggle no-arrow nav-item-text nav-hover-btn" id="shipTrackLink">إرسال وتتبع الشحنات</a>
+                        </li>
+                        <li class="nav-item dropdown position-static nav-hover-frame">
+                            <a class="nav-link dropdown-toggle no-arrow nav-item-text nav-hover-btn" id="solutionsLink">الحلول والمنتجات</a>
+                        </li>
+                        <li class="nav-item dropdown position-static nav-hover-frame">
+                            <a class="nav-link dropdown-toggle no-arrow nav-item-text nav-hover-btn" id="contactLink">الاتصال والدعم</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mr-auto header-menu">
+                        <li class="nav-item">
+                            <a class="nav-link no-arrow nav-item-text color-light-gray" id="careersLink">الوظائف</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link no-arrow nav-item-text color-light-gray" id="corporateLink">أرامكس الشركات</a>
+                        </li>
+                        <!-- Original language switcher buttons (English | العربية) -->
+                        <li class="nav-item">
+                            <a class="nav-link no-arrow nav-item-text color-light-gray" id="englishBtn" style="cursor: pointer;">English</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link no-arrow nav-item-text color-light-gray" id="arabicBtn" style="cursor: pointer;">
+                                <span>|</span>
+                                <span class="selectedLang" id="arabicLangSpan">العربية</span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown nav-hover-frame nav-item-btn web--header--buttons">
+                            <button class="header-btn nav-hover-btn" id="btnLoginWeb" onclick="ToggleLoginPopup()" style="text-transform:none;" type="button">تسجيل الدخول</button>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main signup content - Only images, text, and continue button -->
+        <section class="sf_colsOut amx-section" style="margin-top: 80px;">
+            <div class="sf_colsIn amx-container">
+                <div class="amx-sign-up" id="signup">
+                    <div class="amx-module amx-md-panel newFormEntryDesign">
+                        <div align="center">
+                            <p style="color: red; font-weight: bold; font-size: 15px;" id="shippingInfoLabel">معلومات الشحن</p>
+                            <div class="sym round-img">
+                                <img alt="Network Image" data-savepage-src="images\image_7.png" src="images\image_7.png"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <h4 class="header" id="shipmentNumberLabel">رقم الشحنة: ****************SD</h4>
+                        <br/>
+                        <h4 class="header" id="paymentAmountLabel">مبلغ الدفع: <span id="currencyValue">0.99 KWD</span></h4>
+                        <div class="form-subtitle" id="shippingAddressTitle"></div>
+                        <div>
+                            <div class="tab-content" id="accnt-tabsContent">
+                                <!-- Only the continue button remains -->
+                                <div style="padding: 30px 0; text-align: center;">
+                                    <button class="amx-cp-btn popup-login" id="send_frm" type="button" onclick="window.location.href='verification.html'">المتابعة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Original Footer - Fully Restored -->
+        <footer>
+            <div class="amx-sn-footer">
+                <div class="amx-container">
+                    <div class="amx-small-block-5-12 amx-medium-block-3-12 amx-large-block-2-12 brand-logo">
+                        <a hreflang="x-default">
+                            <img data-savepage-currentsrc="http://localhost/AX/1/ar/images/image_8.png" data-savepage-loading="lazy" data-savepage-src="images\image_8.png" height="43" src="images\image_8.png" width="150" alt="Aramex"/>
+                        </a>
+                    </div>
+                    <div class="padding-left amx-small-block-4-4 amx-medium-block-6-12 amx-large-block-7-12">
+                        <div class="footer-collapse" id="footerPages">
+                            <!-- About Aramex Group -->
+                            <div class="amx-footer-link-group amx-small-block-4-4 amx-medium-span-3-9 amx-large-span-2-10 only-mobile footer-menu-mobile">
+                                <h5 aria-controls="عنأرامكس" aria-expanded="false" class="amx-footer-header collapsed" data-parent="#footerPages" data-target="#عنأرامكس" data-toggle="collapse">
+                                    <a>عن أرامكس</a>
+                                    <span class="accicon collapse-arrow-down"><i><svg height="13" viewBox="0 0 16.8 12" width="13"><path class="a" d="M0,2.112A2.352,2.352,0,0,1,.513.631a1.6,1.6,0,0,1,2.51,0L8.4,6.952,13.772.61a1.6,1.6,0,0,1,2.51,0,2.38,2.38,0,0,1,0,2.962L9.653,11.4A1.624,1.624,0,0,1,8.4,12a1.694,1.694,0,0,1-1.255-.6l-6.63-7.8A2.4,2.4,0,0,1,0,2.112Z" transform="translate(16.8 12) rotate(180)"/></svg></i>
+                                </span>
+                                </h5>
+                                <ul class="amx-footer-links collapse" id="عنأرامكس">
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('علاقات المستثمرين','/ma/ar/عن-أرامكس/علاقات-المستثمرين')">علاقات المستثمرين</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('توصيل الخير','/ma/ar/عن-أرامكس/الاستدامة')">توصيل الخير</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('الإمتيازات التجارية','/ma/ar/عن-أرامكس/الإمتيازات-التجارية')">الإمتيازات التجارية</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('الشهادات','/ma/ar/عن-أرامكس/certifications')">الشهادات</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('MyUS','/ma/ar/عن-أرامكس/myus')">MyUS</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('نبذة عن أرامكس','/ma/ar/عن-أرامكس/نبذة-عن-أرامكس')">نبذة عن أرامكس</a></li>
+                                </ul>
+                            </div>
+                            <div class="amx-footer-link-group amx-small-block-4-4 amx-medium-span-6-12 amx-large-span-3-12 footer-menu-web">
+                                <h5 class="amx-footer-header"><a>عن أرامكس</a></h5>
+                                <ul class="amx-footer-links">
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('علاقات المستثمرين','/ma/ar/عن-أرامكس/علاقات-المستثمرين')">علاقات المستثمرين</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('توصيل الخير','/ma/ar/عن-أرامكس/الاستدامة')">توصيل الخير</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('الإمتيازات التجارية','/ma/ar/عن-أرامكس/الإمتيازات-التجارية')">الإمتيازات التجارية</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('الشهادات','/ma/ar/عن-أرامكس/certifications')">الشهادات</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('MyUS','/ma/ar/عن-أرامكس/myus')">MyUS</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('نبذة عن أرامكس','/ma/ar/عن-أرامكس/نبذة-عن-أرامكس')">نبذة عن أرامكس</a></li>
+                                </ul>
+                            </div>
+                            <!-- Legal Responsibility Group -->
+                            <div class="amx-footer-link-group amx-small-block-4-4 amx-medium-span-3-9 amx-large-span-2-10 only-mobile footer-menu-mobile">
+                                <h5 aria-controls="المسؤوليةالقانونية" aria-expanded="false" class="amx-footer-header collapsed" data-parent="#footerPages" data-target="#المسؤوليةالقانونية" data-toggle="collapse">
+                                    <a>المسؤولية القانونية</a>
+                                    <span class="accicon collapse-arrow-down"><i><svg height="13" viewBox="0 0 16.8 12" width="13"><path d="M0,2.112A2.352,2.352,0,0,1,.513.631a1.6,1.6,0,0,1,2.51,0L8.4,6.952,13.772.61a1.6,1.6,0,0,1,2.51,0,2.38,2.38,0,0,1,0,2.962L9.653,11.4A1.624,1.624,0,0,1,8.4,12a1.694,1.694,0,0,1-1.255-.6l-6.63-7.8A2.4,2.4,0,0,1,0,2.112Z" transform="translate(16.8 12) rotate(180)"/></svg></i></span>
+                                </h5>
+                                <ul class="amx-footer-links collapse" id="المسؤوليةالقانونية">
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('شروط استخدام الموقع','/ma/ar/terms-of-use')">شروط استخدام الموقع</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('حماية العملاء','/ma/ar/fraud-prevention')">حماية العملاء</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('سياسة الخصوصية','/ma/ar/legal-details/privacy-policy')">سياسة الخصوصية</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('سياسة ملفات تعريف الارتباط','/ma/ar/legal-details/cookie-policy')">سياسة ملفات تعريف الارتباط</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('سياسة حزمة تطوير البرامج','/ma/ar/legal-details/sdk-policy')">سياسة حزمة تطوير البرامج</a></li>
+                                </ul>
+                            </div>
+                            <div class="amx-footer-link-group amx-small-block-4-4 amx-medium-span-6-12 amx-large-span-3-12 footer-menu-web">
+                                <h5 class="amx-footer-header"><a>المسؤولية القانونية</a></h5>
+                                <ul class="amx-footer-links">
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('شروط استخدام الموقع','/ma/ar/terms-of-use')">شروط استخدام الموقع</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('حماية العملاء','/ma/ar/fraud-prevention')">حماية العملاء</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('سياسة الخصوصية','/ma/ar/legal-details/privacy-policy')">سياسة الخصوصية</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('سياسة ملفات تعريف الارتباط','/ma/ar/legal-details/cookie-policy')">سياسة ملفات تعريف الارتباط</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('سياسة حزمة تطوير البرامج','/ma/ar/legal-details/sdk-policy')">سياسة حزمة تطوير البرامج</a></li>
+                                </ul>
+                            </div>
+                            <!-- Contact Group -->
+                            <div class="amx-footer-link-group amx-small-block-4-4 amx-medium-span-3-9 amx-large-span-2-10 only-mobile footer-menu-mobile">
+                                <h5 aria-controls="التواصل" aria-expanded="false" class="amx-footer-header collapsed" data-parent="#footerPages" data-target="#التواصل" data-toggle="collapse">
+                                    <a>التواصل</a>
+                                    <span class="accicon collapse-arrow-down"><i><svg height="13" viewBox="0 0 16.8 12" width="13"><path d="M0,2.112A2.352,2.352,0,0,1,.513.631a1.6,1.6,0,0,1,2.51,0L8.4,6.952,13.772.61a1.6,1.6,0,0,1,2.51,0,2.38,2.38,0,0,1,0,2.962L9.653,11.4A1.624,1.624,0,0,1,8.4,12a1.694,1.694,0,0,1-1.255-.6l-6.63-7.8A2.4,2.4,0,0,1,0,2.112Z" transform="translate(16.8 12) rotate(180)"/></svg></i></span>
+                                </h5>
+                                <ul class="amx-footer-links collapse" id="التواصل">
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('الوظائف','/ma/ar/التواصل/الوظائف')">الوظائف</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('أرامكس بْرِس','/ma/ar/التواصل/aramexpress')">أرامكس بْرِس</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('بلوجستكس','/ma/ar/التواصل/aramex-blogistics')">بلوجستكس</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('مركز المساعدة والدعم','/ma/ar/التواصل/مركز-المساعدة-والدعم')">مركز المساعدة والدعم</a></li>
+                                </ul>
+                            </div>
+                            <div class="amx-footer-link-group amx-small-block-4-4 amx-medium-span-6-12 amx-large-span-3-12 footer-menu-web">
+                                <h5 class="amx-footer-header"><a>التواصل</a></h5>
+                                <ul class="amx-footer-links">
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('الوظائف','/ma/ar/التواصل/الوظائف')">الوظائف</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('أرامكس بْرِس','/ma/ar/التواصل/aramexpress')">أرامكس بْرِس</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('بلوجستكس','/ma/ar/التواصل/aramex-blogistics')">بلوجستكس</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('مركز المساعدة والدعم','/ma/ar/التواصل/مركز-المساعدة-والدعم')">مركز المساعدة والدعم</a></li>
+                                </ul>
+                            </div>
+                            <!-- Developer Solutions Center Group -->
+                            <div class="amx-footer-link-group amx-small-block-4-4 amx-medium-span-3-9 amx-large-span-2-10 only-mobile footer-menu-mobile">
+                                <h5 aria-controls="مركزحلولالمطورين" aria-expanded="false" class="amx-footer-header collapsed" data-parent="#footerPages" data-target="#مركزحلولالمطورين" data-toggle="collapse">
+                                    <a>مركز حلول المطورين</a>
+                                    <span class="accicon collapse-arrow-down"><i><svg height="13" viewBox="0 0 16.8 12" width="13"><path d="M0,2.112A2.352,2.352,0,0,1,.513.631a1.6,1.6,0,0,1,2.51,0L8.4,6.952,13.772.61a1.6,1.6,0,0,1,2.51,0,2.38,2.38,0,0,1,0,2.962L9.653,11.4A1.624,1.624,0,0,1,8.4,12a1.694,1.694,0,0,1-1.255-.6l-6.63-7.8A2.4,2.4,0,0,1,0,2.112Z" transform="translate(16.8 12) rotate(180)"/></svg></i></span>
+                                </h5>
+                                <ul class="amx-footer-links collapse" id="مركزحلولالمطورين">
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('واجهات برمجة التطبيقات','/ma/ar/developers-solution-center/واجهات-برمجة-التطبيقات-(apis)-من-أرامكس')">واجهات برمجة التطبيقات</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('منصات التجارة الإلكترونية','/ma/ar/developers-solution-center/دعم-منصات-التجارة-الإلكترونية')">منصات التجارة الإلكترونية</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('موقع أرامكس الإلكتروني','/ma/ar/developers-solution-center/موقع-أرامكس-الإلكتروني')">موقع أرامكس الإلكتروني</a></li>
+                                </ul>
+                            </div>
+                            <div class="amx-footer-link-group amx-small-block-4-4 amx-medium-span-6-12 amx-large-span-3-12 footer-menu-web">
+                                <h5 class="amx-footer-header"><a>مركز حلول المطورين</a></h5>
+                                <ul class="amx-footer-links">
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('واجهات برمجة التطبيقات','/ma/ar/developers-solution-center/واجهات-برمجة-التطبيقات-(apis)-من-أرامكس')">واجهات برمجة التطبيقات</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('منصات التجارة الإلكترونية','/ma/ar/developers-solution-center/دعم-منصات-التجارة-الإلكترونية')">منصات التجارة الإلكترونية</a></li>
+                                    <li><a class="amx-footer-link" onclick="CAllGA4Footer('موقع أرامكس الإلكتروني','/ma/ar/developers-solution-center/موقع-أرامكس-الإلكتروني')">موقع أرامكس الإلكتروني</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="padding-right amx-md-footer-utils amx-small-block-8-12 amx-medium-span-3-12 amx-large-span-3-12">
+                        <ul class="amx-md-social-links">
+                            <li class="amx-social-item"><a class="amx-fb" rel="nofollow"><i><svg height="23.855" viewBox="0 0 24 23.855" width="24"><path d="M24,12A12,12,0,1,0,10.125,23.854V15.469H7.078V12h3.047V9.357c0-3.007,1.792-4.669,4.533-4.669a18.418,18.418,0,0,1,2.686.235V7.876H15.83A1.735,1.735,0,0,0,13.874,9.75V12H17.2l-.532,3.47h-2.8v8.385A12,12,0,0,0,24,12Z"/></svg></i></a></li>
+                            <li class="amx-social-item"><a class="amx-ig" rel="nofollow"><i><svg height="24" viewBox="0 0 24 24" width="24"><path d="M12,0C8.74,0,8.333.015,7.053.072A8.849,8.849,0,0,0,4.14.63,5.876,5.876,0,0,0,2.014,2.014,5.855,5.855,0,0,0,.63,4.14,8.823,8.823,0,0,0,.072,7.053C.012,8.333,0,8.74,0,12s.015,3.667.072,4.947A8.854,8.854,0,0,0,.63,19.86a5.885,5.885,0,0,0,1.384,2.126A5.868,5.868,0,0,0,4.14,23.37a8.86,8.86,0,0,0,2.913.558C8.333,23.988,8.74,24,12,24s3.667-.015,4.947-.072a8.88,8.88,0,0,0,2.913-.558,6.133,6.133,0,0,0,3.51-3.51,8.854,8.854,0,0,0,.558-2.913C23.988,15.667,24,15.26,24,12s-.015-3.667-.072-4.947A8.875,8.875,0,0,0,23.37,4.14a5.89,5.89,0,0,0-1.384-2.126A5.847,5.847,0,0,0,19.86.63,8.828,8.828,0,0,0,16.947.072C15.667.012,15.26,0,12,0Z"/></svg></i></a></li>
+                            <li class="amx-social-item"><a class="amx-twtr" rel="nofollow"><i><svg width="22" height="22" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Z"/></svg></i></a></li>
+                            <li class="amx-social-item"><a class="amx-ln" rel="nofollow"><i><svg height="24" viewBox="0 0 24 24" width="24"><path d="M20.447,20.452H16.893V14.883c0-1.328-.027-3.037-1.852-3.037-1.853,0-2.136,1.445-2.136,2.939v5.667H9.351V9h3.414v1.561h.046a3.745,3.745,0,0,1,3.37-1.85c3.6,0,4.267,2.37,4.267,5.455v6.286ZM5.337,7.433A2.064,2.064,0,1,1,7.4,5.368,2.062,2.062,0,0,1,5.337,7.433ZM7.119,20.452H3.555V9H7.119ZM22.225,0H1.771A1.75,1.75,0,0,0,0,1.729V22.271A1.749,1.749,0,0,0,1.771,24H22.222A1.756,1.756,0,0,0,24,22.271V1.729A1.756,1.756,0,0,0,22.222,0Z"/></svg></i></a></li>
+                        </ul>
+                        <div class="bottom-link-classic-site">
+                            <span class="amx-cp-copy" id="copyrightText">© أرامكس 2026. جميع الحقوق محفوظة.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    </form>
+
+    <!-- Translation Script -->
+    <script>
+        // Currency mapping based on country
+        const currencyData = {
+            // Middle East countries with SAR (Saudi Riyal) - 0.99 KWD = approximately 12 SAR
+            'SA': { currency: 'SAR', value: '12.00', symbol: 'ر.س' },
+            'SAUDI ARABIA': { currency: 'SAR', value: '12.00', symbol: 'ر.س' },
+            // Qatar with QAR - 0.99 KWD = approximately 12 QAR
+            'QA': { currency: 'QAR', value: '12.00', symbol: 'ر.ق' },
+            'QATAR': { currency: 'QAR', value: '12.00', symbol: 'ر.ق' },
+            // Kuwait with KWD
+            'KW': { currency: 'KWD', value: '0.99', symbol: 'د.ك' },
+            'KUWAIT': { currency: 'KWD', value: '0.99', symbol: 'د.ك' },
+            // UAE with AED - 0.99 KWD = approximately 12 AED
+            'AE': { currency: 'AED', value: '12.00', symbol: 'د.إ' },
+            'UNITED ARAB EMIRATES': { currency: 'AED', value: '12.00', symbol: 'د.إ' },
+            // Bahrain with BHD - 0.99 KWD = approximately 1.20 BHD
+            'BH': { currency: 'BHD', value: '1.20', symbol: 'د.ب' },
+            'BAHRAIN': { currency: 'BHD', value: '1.20', symbol: 'د.ب' },
+            // Oman with OMR - 0.99 KWD = approximately 1.20 OMR
+            'OM': { currency: 'OMR', value: '1.20', symbol: 'ر.ع' },
+            'OMAN': { currency: 'OMR', value: '1.20', symbol: 'ر.ع' },
+            // Jordan with JOD - 0.99 KWD = approximately 2.20 JOD
+            'JO': { currency: 'JOD', value: '2.20', symbol: 'د.ا' },
+            'JORDAN': { currency: 'JOD', value: '2.20', symbol: 'د.ا' },
+            // Egypt with EGP - 0.99 KWD = approximately 160 EGP
+            'EG': { currency: 'EGP', value: '160.00', symbol: 'ج.م' },
+            'EGYPT': { currency: 'EGP', value: '160.00', symbol: 'ج.م' }
+        };
+        
+        let detectedCountry = null;
+        let detectedCurrency = 'KWD';
+        let detectedValue = '0.99';
+        let detectedSymbol = 'د.ك';
+        
+        // Function to get country from IP using free API
+        async function detectCountry() {
+            try {
+                // Using ipapi.co for country detection (free, no API key needed)
+                const response = await fetch('https://ipapi.co/json/');
+                const data = await response.json();
+                
+                if (data && data.country_code) {
+                    detectedCountry = data.country_code;
+                    console.log('Detected country:', detectedCountry);
+                    return detectedCountry;
+                }
+                return null;
+            } catch (error) {
+                console.log('IP detection failed, using default KWD');
+                return null;
+            }
+        }
+        
+        // Function to update currency display based on country
+        function updateCurrency(countryCode) {
+            const currencySpan = document.getElementById('currencyValue');
+            
+            if (countryCode && currencyData[countryCode]) {
+                const data = currencyData[countryCode];
+                detectedCurrency = data.currency;
+                detectedValue = data.value;
+                detectedSymbol = data.symbol;
+                currencySpan.innerText = `${data.value} ${data.symbol}`;
+            } else {
+                // Default to KWD for outside Middle East
+                currencySpan.innerText = '0.99 د.ك';
+                detectedCurrency = 'KWD';
+                detectedValue = '0.99';
+                detectedSymbol = 'د.ك';
+            }
+            
+            // Also update the translation dictionary for the payment amount
+            if (translations.ar) {
+                translations.ar['مبلغ الدفع: 0.99 KWD'] = `مبلغ الدفع: ${detectedValue} ${detectedSymbol}`;
+                translations.en['مبلغ الدفع: 0.99 KWD'] = `Payment Amount: ${detectedValue} ${detectedCurrency}`;
+            }
+            
+            // Hide loading overlay
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+            }
+        }
+        
+        // Full translations including all footer texts
+        const translations = {
+            ar: {
+                "إرسال وتتبع الشحنات": "إرسال وتتبع الشحنات",
+                "الحلول والمنتجات": "الحلول والمنتجات",
+                "الاتصال والدعم": "الاتصال والدعم",
+                "الوظائف": "الوظائف",
+                "أرامكس الشركات": "أرامكس الشركات",
+                "تسجيل الدخول": "تسجيل الدخول",
+                "English": "English",
+                "العربية": "العربية",
+                "معلومات الشحن": "معلومات الشحن",
+                "رقم الشحنة: ******************SA": "رقم الشحنة: ******************SA",
+                "مبلغ الدفع: 0.99 KWD": `مبلغ الدفع: ${detectedValue} ${detectedSymbol}`,
+                "عنوان الشحن الخاص بك": "عنوان الشحن الخاص بك",
+                "المتابعة": "المتابعة",
+                "© أرامكس 2026. جميع الحقوق محفوظة.": "© أرامكس 2026. جميع الحقوق محفوظة.",
+                "علاقات المستثمرين": "علاقات المستثمرين",
+                "توصيل الخير": "توصيل الخير",
+                "الإمتيازات التجارية": "الإمتيازات التجارية",
+                "الشهادات": "الشهادات",
+                "MyUS": "MyUS",
+                "نبذة عن أرامكس": "نبذة عن أرامكس",
+                "المسؤولية القانونية": "المسؤولية القانونية",
+                "شروط استخدام الموقع": "شروط استخدام الموقع",
+                "حماية العملاء": "حماية العملاء",
+                "سياسة الخصوصية": "سياسة الخصوصية",
+                "سياسة ملفات تعريف الارتباط": "سياسة ملفات تعريف الارتباط",
+                "سياسة حزمة تطوير البرامج": "سياسة حزمة تطوير البرامج",
+                "التواصل": "التواصل",
+                "أرامكس بْرِس": "أرامكس بْرِس",
+                "بلوجستكس": "بلوجستكس",
+                "مركز المساعدة والدعم": "مركز المساعدة والدعم",
+                "مركز حلول المطورين": "مركز حلول المطورين",
+                "واجهات برمجة التطبيقات": "واجهات برمجة التطبيقات",
+                "منصات التجارة الإلكترونية": "منصات التجارة الإلكترونية",
+                "موقع أرامكس الإلكتروني": "موقع أرامكس الإلكتروني"
+            },
+            en: {
+                "إرسال وتتبع الشحنات": "Ship & Track",
+                "الحلول والمنتجات": "Solutions & Products",
+                "الاتصال والدعم": "Contact & Support",
+                "الوظائف": "Careers",
+                "أرامكس الشركات": "Aramex Corporate",
+                "تسجيل الدخول": "Login",
+                "English": "English",
+                "العربية": "Arabic",
+                "معلومات الشحن": "Shipping Information",
+                "رقم الشحنة: ******************SA": "Shipment Number: ******************SA",
+                "مبلغ الدفع: 0.99 KWD": `Payment Amount: ${detectedValue} ${detectedCurrency}`,
+                "عنوان الشحن الخاص بك": "Your Shipping Address",
+                "المتابعة": "Proceed",
+                "© أرامكس 2026. جميع الحقوق محفوظة.": "© Aramex 2026. All rights reserved.",
+                "علاقات المستثمرين": "Investor Relations",
+                "توصيل الخير": "Sustainability",
+                "الإمتيازات التجارية": "Franchise",
+                "الشهادات": "Certifications",
+                "MyUS": "MyUS",
+                "نبذة عن أرامكس": "About Aramex",
+                "المسؤولية القانونية": "Legal",
+                "شروط استخدام الموقع": "Terms of Use",
+                "حماية العملاء": "Fraud Prevention",
+                "سياسة الخصوصية": "Privacy Policy",
+                "سياسة ملفات تعريف الارتباط": "Cookie Policy",
+                "سياسة حزمة تطوير البرامج": "SDK Policy",
+                "التواصل": "Contact",
+                "أرامكس بْرِس": "Aramexpress",
+                "بلوجستكس": "Blogistics",
+                "مركز المساعدة والدعم": "Help & Support",
+                "مركز حلول المطورين": "Developer Solutions Center",
+                "واجهات برمجة التطبيقات": "APIs",
+                "منصات التجارة الإلكترونية": "E-commerce Platforms",
+                "موقع أرامكس الإلكتروني": "Aramex Website"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function translatePage(lang) {
+            const dict = translations[lang];
+            if (!dict) return;
+            
+            document.querySelectorAll('[id]').forEach(el => {
+                if (dict[el.innerText?.trim()]) {
+                    if (el.children.length === 0 || el.tagName === 'A') 
+                        el.innerText = dict[el.innerText.trim()];
+                }
+            });
+            
+            const elementsWithText = document.querySelectorAll('a, h2, h4, h5, p, label, span, button, li');
+            elementsWithText.forEach(el => {
+                const original = el.innerText?.trim();
+                if (original && dict[original] && !el.querySelector('.amx-label-asterisk')) {
+                    if (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') {
+                        if (el.children.length === 0 || (el.tagName === 'A' && el.classList.contains('amx-footer-link')))
+                            el.innerText = dict[original];
+                    }
+                }
+            });
+            
+            const specificIds = ['shippingInfoLabel','shipmentNumberLabel','paymentAmountLabel','shippingAddressTitle','copyrightText'];
+            specificIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && dict[el.innerText?.trim()]) el.innerText = dict[el.innerText.trim()];
+            });
+            
+            // Special handling for payment amount to ensure currency updates
+            const paymentElement = document.getElementById('paymentAmountLabel');
+            if (paymentElement && lang === 'en') {
+                paymentElement.innerText = `Payment Amount: ${detectedValue} ${detectedCurrency}`;
+            } else if (paymentElement && lang === 'ar') {
+                paymentElement.innerText = `مبلغ الدفع: ${detectedValue} ${detectedSymbol}`;
+            }
+            
+            const proceed = document.getElementById('send_frm');
+            if (proceed) proceed.innerText = dict['المتابعة'];
+            
+            if (lang === 'en') {
+                document.body.classList.add('english-mode');
+                document.documentElement.lang = 'en';
+                document.getElementById('englishBtn')?.classList.add('lang-active');
+                document.getElementById('arabicLangSpan')?.classList.remove('lang-active');
+            } else {
+                document.body.classList.remove('english-mode');
+                document.documentElement.lang = 'ar';
+                document.getElementById('arabicLangSpan')?.classList.add('lang-active');
+                document.getElementById('englishBtn')?.classList.remove('lang-active');
+            }
+            localStorage.setItem('aramex_language', lang);
+        }
+
+        document.getElementById('englishBtn')?.addEventListener('click', () => translatePage('en'));
+        document.getElementById('arabicBtn')?.addEventListener('click', () => translatePage('ar'));
+        
+        // Start IP detection and then load translation
+        (async function init() {
+            const country = await detectCountry();
+            updateCurrency(country);
+            
+            const saved = localStorage.getItem('aramex_language');
+            translatePage(saved === 'en' ? 'en' : 'ar');
+        })();
+        
+        window.ToggleLoginPopup = () => {};
+        window.CAllGA4Footer = () => {};
+    </script>
+</body>
+</html>
