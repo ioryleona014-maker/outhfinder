@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visiteur — IP & country</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121a2b;
+      --line: #243049;
+      --text: #e8eef8;
+      --muted: #8b9bb4;
+      --accent: #3d8cff;
+      --ok: #2ecc71;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Segoe UI, Arial, Helvetica, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #1a2744, var(--bg));
+      color: var(--text);
+      padding: 1.25rem;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    .sub { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.92rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: baseline;
+    }
+    .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .value { font-size: 1.05rem; font-weight: 600; word-break: break-all; }
+    .status { color: var(--muted); font-size: 0.9rem; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: #ff6b6b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .count { color: var(--accent); font-weight: 700; }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    button, .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #1a2438;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.45rem 0.8rem;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); }
+    .empty { color: var(--muted); padding: 0.75rem 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Visiteur</h1>
+    <p class="sub">Chaque visite enregistre l’IP + le pays. Every visit saves IP + country.</p>
+
+    <section class="card">
+      <div class="row">
+        <div>
+          <div class="label">Votre IP / Your IP</div>
+          <div class="value" id="my-ip">…</div>
+        </div>
+        <div>
+          <div class="label">Pays / Country</div>
+          <div class="value" id="my-country">…</div>
+        </div>
+        <div>
+          <div class="label">Heure / Time</div>
+          <div class="value" id="my-time">…</div>
+        </div>
+      </div>
+      <p class="status" id="save-status">Enregistrement…</p>
+      <div class="actions">
+        <button type="button" id="btn-refresh">Rafraîchir la liste</button>
+        <a class="btn" href="index.php">Portal</a>
+        <a class="btn" href="panel.php">Panel</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:0.5rem;">
+        <h2 style="margin:0;font-size:1.05rem;">Visiteurs enregistrés</h2>
+        <span class="count" id="total-count">0</span>
+      </div>
+      <div id="list-wrap">
+        <p class="empty">Chargement…</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+(function () {
+  var logUrl = 'visiteur-log.php';
+
+  function el(id) { return document.getElementById(id); }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderList(data) {
+    var wrap = el('list-wrap');
+    var rows = (data && data.visitors) ? data.visitors : [];
+    el('total-count').textContent = String(data && data.count != null ? data.count : rows.length);
+    if (!rows.length) {
+      wrap.innerHTML = '<p class="empty">Aucun visiteur encore.</p>';
+      return;
+    }
+    var html = '<table><thead><tr><th>IP</th><th>Country</th><th>Last seen</th><th>Hits</th></tr></thead><tbody>';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i] || {};
+      html += '<tr>'
+        + '<td>' + escapeHtml(r.ip || '') + '</td>'
+        + '<td>' + escapeHtml(r.country || '') + '</td>'
+        + '<td>' + escapeHtml(r.t || '') + '</td>'
+        + '<td>' + escapeHtml(String(r.hits != null ? r.hits : 1)) + '</td>'
+        + '</tr>';
+    }
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+
+  function loadList() {
+    return fetch(logUrl + '?action=list', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(renderList)
+      .catch(function () {
+        el('list-wrap').innerHTML = '<p class="empty">Impossible de charger la liste.</p>';
+      });
+  }
+
+  function saveVisit() {
+    var st = el('save-status');
+    st.className = 'status';
+    st.textContent = 'Enregistrement…';
+    return fetch(logUrl + '?action=save', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error('fail');
+        el('my-ip').textContent = d.ip || '—';
+        el('my-country').textContent = d.country || '—';
+        el('my-time').textContent = d.t || '—';
+        st.className = 'status ok';
+        st.textContent = 'Enregistré ✓ Saved';
+        return loadList();
+      })
+      .catch(function () {
+        st.className = 'status err';
+        st.textContent = 'Erreur d’enregistrement';
+        el('my-ip').textContent = '—';
+        el('my-country').textContent = '—';
+        el('my-time').textContent = '—';
+      });
+  }
+
+  el('btn-refresh').addEventListener('click', function () { loadList(); });
+  saveVisit();
+})();
+  </script>
+</body>
+</html>
